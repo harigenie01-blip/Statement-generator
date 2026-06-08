@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 280px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0a1628;
+    color: #c8d8f0;
+    padding: 16px;
+    font-size: 13px;
+  }
+  .header {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: linear-gradient(135deg, #e31837, #9f0f28);
+    color: #fff;
+    font-weight: 800;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.8px;
+  }
+  .title { font-weight: 700; font-size: 13px; }
+
+  .status-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .status-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 6px;
+  }
+  .status-row:last-child { margin-bottom: 0; }
+  .label { color: #4a6080; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .value { font-weight: 600; font-size: 12px; }
+  .green { color: #4ade80; }
+  .red   { color: #f87171; }
+  .amber { color: #fbbf24; }
+
+  .filename {
+    font-size: 10px;
+    color: #6db3ff;
+    word-break: break-all;
+    margin-top: 4px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 6px;
+  }
+  .btn-clear {
+    background: rgba(239,68,68,0.15);
+    color: #f87171;
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+  .btn-clear:hover { background: rgba(239,68,68,0.28); }
+
+  .footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 10px;
+    color: #2d4060;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="badge">HDFC</span>
+  <span class="title">Statement Interceptor</span>
+</div>
+
+<div class="status-card">
+  <div class="status-row">
+    <span class="label">Interceptor</span>
+    <span class="value green" id="ext-status">● Active</span>
+  </div>
+  <div class="status-row">
+    <span class="label">PDF Stored</span>
+    <span class="value" id="pdf-status">Checking…</span>
+  </div>
+  <div id="pdf-info" style="display:none">
+    <div class="status-row" style="margin-top:8px">
+      <span class="label">Saved At</span>
+      <span class="value" id="saved-at" style="font-size:11px"></span>
+    </div>
+    <div class="filename" id="filename"></div>
+  </div>
+</div>
+
+<button class="btn btn-clear" id="clear-btn" style="display:none">🗑 Clear Stored PDF</button>
+
+<div class="footer">
+  Downloads from hdfcbank.com will be<br>automatically replaced with your PDF.
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
