@@ -5,8 +5,6 @@ import { Transaction, AccountInfo, StatementMetadata } from './types';
 import { SAMPLE_TRANSACTIONS } from './data/sampleData';
 import { StatementEditor } from './components/StatementEditor';
 import { StatementPreview } from './components/StatementPreview';
-import { IdfcStatementEditor } from './components/IdfcStatementEditor';
-import { IdfcStatementPreview } from './components/IdfcStatementPreview';
 
 const getLocalDateTime = () => {
   const now = new Date();
@@ -432,6 +430,8 @@ export default function App() {
               </div>
               <div className="bank-action">Select →</div>
             </button>
+            {/* IDFC option commented out — only HDFC selection available */}
+            {/*
             <button className="bank-card idfc" onClick={() => {
               setSelectedBank('idfc');
               setAccount({
@@ -452,6 +452,7 @@ export default function App() {
               </div>
               <div className="bank-action">Select →</div>
             </button>
+            */}
           </div>
           <button className="btn-reset logout-btn" onClick={() => setLoggedIn(false)}>
             Log Out
@@ -493,15 +494,7 @@ export default function App() {
           handleLoadSample={handleLoadSample}
         />
       )}
-      {view === 'editor' && selectedBank === 'idfc' && (
-        <IdfcStatementEditor
-          account={account} setAccount={setAccount}
-          metadata={metadata} setMetadata={setMetadata}
-          transactions={transactions} setTransactions={setTransactions}
-          recalc={recalcBalances}
-          handleLoadSample={handleLoadSample}
-        />
-      )}
+      {/* IDFC editor removed (only HDFC supported) */}
 
       {/* ---- PREVIEW VIEW ---- */}
       {view === 'preview' && selectedBank === 'hdfc' && (
@@ -509,11 +502,7 @@ export default function App() {
           <StatementPreview account={account} metadata={metadata} transactions={transactions} />
         </div>
       )}
-      {view === 'preview' && selectedBank === 'idfc' && (
-        <div className="idfc-stmt-container">
-          <IdfcStatementPreview account={account} metadata={metadata} transactions={transactions} />
-        </div>
-      )}
+      {/* IDFC preview removed (only HDFC supported) */}
     </>
   );
 }
